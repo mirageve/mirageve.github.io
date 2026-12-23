@@ -15,7 +15,7 @@
      왼쪽 = 손잡이 오르골 도면 (FIG.01) / 가운데 = 제목 · 펀치카드 (FIG.02) · 글 / 오른쪽 = 모형 5개
      모형을 누르면 → 모형이 KEY SLOT 에 꽂히고 → 손잡이가 돌며 태엽이 감기고 → 펀치카드가 펼쳐져 흘러가고
      → 그 노래가 나오고 → 카드 아래로 글이 뜸
-     01 열쇠 = 성향 · 02 하트 = 허브(프롬프트 · 링크 · 배너) · 03 라이터 = 1224 · 04 하키채 = 베일 · 05 서핑보드 = 니코이
+     01 열쇠 = 성향 · 02 하트 = 허브(프롬프트 · 링크) · 03 라이터 = 1224 · 04 하키채 = 베일 · 05 서핑보드 = 니코이
 
      ▼▼ 교체 ①: 노래 — 오른쪽 모형 버튼의 data-bgm="" 따옴표 안에 mp3 주소 (넣은 것만 노래가 나옴)
         data-song = 곡 제목 · data-len = 주소가 없을 때 보일 곡 길이
@@ -171,27 +171,6 @@
 .ob-back { padding: 6px 9px; border: 1px solid var(--c); background: none; cursor: pointer; color: var(--c); font: 500 10px/1 var(--mono) !important; letter-spacing: .14em; }
 .ob-back:hover { background: var(--c); color: var(--bg); }
 .ob-sub2-t { margin: 0; font: 900 20px/1 var(--sans); letter-spacing: -.035em; text-transform: uppercase; color: var(--c); }
-.ob-slotbox { padding: 6px 0 0; }
-.banners { --bnw: 200px; --bnh: 40px; counter-reset: bn; display: flex; flex-wrap: wrap; gap: 18px 14px; min-height: 40px; }
-.banners a { counter-increment: bn; position: relative; display: inline-flex; flex-direction: column; gap: 5px; padding: 0 0 6px; color: var(--c, #2f6df6); text-decoration: none; transition: translate .25s; }
-.banners a::before { content: 'SLOT ' counter(bn, decimal-leading-zero); display: flex; justify-content: space-between; font: 500 9px/1 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: .22em; }
-.banners a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; border: solid var(--c, #2f6df6); border-width: 0 1px; background: linear-gradient(var(--c, #2f6df6), var(--c, #2f6df6)) center / 100% 1px no-repeat; opacity: .45; }
-.banners .bn-f { position: relative; display: block; padding: 3px; border: 1px solid color-mix(in srgb, var(--c, #2f6df6) 35%, transparent); background: var(--bg, #f6f7f8); transition: border-color .25s; }
-.banners .bn-f::after { content: ''; position: absolute; inset: 3px; background: var(--c, #2f6df6); mix-blend-mode: screen; pointer-events: none; transition: opacity .3s; }
-.banners img { display: block; filter: grayscale(1) contrast(1.15); transition: filter .3s; }
-.banners .tb { display: grid; place-items: center; width: var(--bnw); height: var(--bnh); padding: 0 10px; border: 1px dashed var(--c, #2f6df6); color: var(--c, #2f6df6); font: 700 12px/1.2 -apple-system, 'Pretendard', 'Malgun Gothic', sans-serif; letter-spacing: .02em; text-align: center; overflow: hidden; }
-.banners .bn-f:has(.tb)::after { display: none; }
-.banners a:hover { translate: 0 -2px; }
-.banners a:hover .bn-f { border-color: var(--c, #2f6df6); }
-.banners a:hover .bn-f::after { opacity: 0; }
-.banners a:hover img { filter: none; }
-.banners a:hover .tb { background: var(--c, #2f6df6); color: var(--bg, #f6f7f8); border-style: solid; }
-.banners a:focus-visible { outline: 1px solid var(--c, #2f6df6); outline-offset: 3px; }
-.banners .bn-m { position: absolute; top: 0; right: 0; display: flex; align-items: center; gap: 4px; font: 500 9px/1 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: .22em; color: var(--c, #2f6df6); }
-.banners .bn-m:empty { display: none; }
-.banners .bn-m::after { content: 'MUTUAL'; }
-.banners .bn-m, .banners .bn-m .mut { font-size: 9px; }
-.banners a:has(.bn-m:not(:empty)) .bn-f { border-style: solid; border-color: var(--c, #2f6df6); }
 .ob-idle { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--c); }
 .ob-idle button { display: grid; grid-template-columns: 50px 1fr auto; align-items: baseline; gap: 10px; width: 100%; padding: 13px 0; border: 0; border-bottom: 1px solid var(--line); background: none; cursor: pointer; text-align: left; color: var(--c); transition: padding .2s; }
 .ob-idle button:hover { padding-left: 8px; }
@@ -344,12 +323,6 @@
           <div class="ob-lb">Veil</div><div data-lk="v1.NXe1zWEzReek/AwRG3wpEw==.okG4a/6dLrUhJrOH.kjEWNrbNUHDAqxeH6qAmNHCqVuWaJznVGXQSrz82kVMQEQ8rK3AjmjB/2vqA84TL9lbCMsWnjIKhOC3ooAuUZNdobRk7wDQYf3BRDTGzTliHCcdjbs++QDQzZAKuZU6CSKQcBH9BD18O1GXvSGaSDRslINTfeG4G4njilWmfiR0OVgA+UXlv2Br4gH1GcuwqQDTV9sCbLAKNLji2d9v8zeMrn3zk5gHZVRUe4iM3xmnxSk1+QySGN5Se46QFfqQI+Hwb8BNL4jyAGU94j+5Gf86lb7LFTWHzVFu5lccXXmV9tNv+OiuAe6bDMSo6g2O/F+42RhuxdYvwmPx4K9/V36duLD4FgZ7wWUbmzRuMWVtVvTDFdPEDJvLe442G6pDojrMecTNFTJOHX7ZP1+/yiNIro5y8pBb6Jr0mA/I6/qpbEIDPHulGnOstMWt/GZNX13xy6bTgkSmD4wyg9J3ZprEaaCIC7i1qxFDEXaCz+MtZjSdS9B6bpAVSmAgKaBku6VZnPjcEcUnJe74oRqWHG2eF7G/muqR+mCCAmh0EITKQk0ggqc5PiYPgXNrxffEVRSY/huouwFdaYRx96AxGWa4VzxwvcIBTj/RP7QHPPjdiN3vLfNPQ8QH88dpwF6YkwvkBg09D2niUWIHkEcCqQqsbSj/+tQ5FdRtF4UhoSKQhejI2ua5A9cyntBa6HBuyEuo+8+Sp0hXiAw0JiuGZfpMf5njRJD7JYthJbo2TjwdEFzxlz24SKpUGMyfKJqzDHZtaCAv4RiVTJkM6tuUAZsL5q+y5SLmoRQ81H6hQBP4WnWw7f/9dR6HCVH+R1Kw5Gmc/8bnaSbu9R+/qsnlivPjJf40cz1gvdExPXoy4PJ6uJnLUEQR8rlpPswAwsroYmJIDer5hmD9A6DA7MFaXbZorSGbuYcRwUy3iFoxg3o4Cj605csxB7dLKSOVCa7WnnJxUZ0tcipRQ21GXpKPOnAUS6NzFzez+GATezKuPF9E8YujSdQ+JS8CRkOg+mw08hX36SppKRAWj/DMg4ZBcSiN/mSPWRG7LF+QKPqhwx+ShOnlUCOEzy0a7nxhWoOuSbYJrYF8z0ySa7opI6pBVo8j+LTttnPxLL6Jr6CA8dA69Iy5wUW/eDQGi1Nrlek0xW/fY7eLStfcLZ7PYU+WqXdAlu6iZEuyV8urBsi8G+LysY19bam9JIFCrLajH9Z8zxcJ+XgHSg40oTK6d4taLMYGhcmlFpR+0JEkakGTcQy0fAnDrEI4GV0tEKAUFvqXMi3O3Zni0rLxKeeC244+6vlzexegUIfCqybGO50I9gLoxwd6DuxgEY2zkuXeok2Zw7saoQxH5BQmW0lb7eKiSLFfTZOSIL8VLY/E6tlivG2ckTl9fS1y7ec6tuRgyI+GXsyaJ/UK3Xi5tDFdprzCJYCO9ChxN+lxbrPqaZrRkPehupn/Idr3LAtKsSlw0eohHtTPIrdhyLEJYIwBuKfm8kk4SPafNxhlqDDn+PYWGTyOnObXNXwLIV+Y6+cbazg2i94+DcYa1whM="></div>
           <div class="ob-lb">Nicoi</div><div data-lk="v1.OqqBx+YbHuZh8gQgTE9cDQ==.Wp29Wg6QJ/d/dUTT.uwbJ/JTTcINqArTy5T41l79YN47AV+ntd/dkoESbMBUG0mq/ngbU5UBdY6VHxHU7Pt28n1Vhu/tdTJF6SzGrl/OStJyTiWoYKsbzcQ2VQbO5eG79NhpWJFbi/2ZmOB9gFr+Ip/GO1FF0G0LTCCLOa5AnvBNz9+Dbbte+M6N9tQSaAAWjA8HJ8hos02vq2uUaKRWCkJuEfi63lGoO6XdYHVI5JDHPeOPt/t2am5qgGqXmcu4XdokHLJM3n30UBVt7+KtrSp2+YTC3dJTeJw2Sdm9owIscPRpZ9QfLwcGvJO2V2H8XVg0TpiwGd5+5NYUOWdArWDA/LDpTcCd3CwZM1Y0CvWNIHc5HfslXHzkMATeMvcNo/tjSbWYogJVHKC4tfJiNvJ+NVhbrwc2wp1anAAqQyKwgaJbbVfLnnkgLsSZvxTWG+F+aKjMYz1ykzzUDIPL1ve69jRJkMvBFTNvsIlUHUN0cL+5l5cwuN7yKCEVnYMA3dlvh9XSTxr50tYufeaHk9aE/it9LXw/ZAq2Z9I6/s9QRxrpDvW6ZiZxUZJp8EKQVKn0s5HBXftuNjis9/ZktbOsGHLW00j7Hfk/6uJa7zacD+ks+ICRIcTkoyFjwojVSpi6XV2dVD28vzk92fNjjvHq1daAEvcdT+opJSKVjd/rcj7ulgKNnay50nJ/ACO7sCaCmme19wDjdpu1DVfMoKAc0Zp/H/rTHAet9JdIs3/4gqHICCrOTtzEtUSmsyQSNA4XC/nOJ9Hqc7UO2oNxRP99eOi2HV44sLBcSyYZI+3v81H4IKQjF+KcFKGZrQBZCoHSKoN7kodm+EVhIKt0mxoUHk9JhmFzfY3IBQmF3gtOwIcr0sOzATlTIQV+gdl+Yhh5SMQqKUJHODFYVi0aSZ3jIFCtsySiT0N5QncjhBVH8nZap9gBJILqwqKF/5Rjzq7KgUC6fVFiYmp24RqPa+A8WzVNNmsv9TaTYN1yNKU5it/UQzsk2gSAX0bZj6TZ1SOsxCmn6aPtyNAPrrQRRzLwsgy9OyGpJZ+Txt7TqU86onYXuW0S4cuATkwBS9UjubQUfVF+Ma9ubQkm4xnoOwOP51NGsmog2Aw7QOmvdjTBNut9fM4ng1HGK7o2+LUH9q4SAJVrhbpcPG+VR5vlvMQFPeVcHWuCFHCzdUwC3BaGYuGFs/XUvH4TxCf1s7gTdM+mf1mujQrSCmfOX+Ev2Gg=="></div>
         </div>
-        <div class="ob-lb">Banner</div>
-        <div class="ob-slotbox"><div class="banners">
-          <!-- 친구 배너 자리: 아래 한 줄을 복사해서 이 설명 밑에 붙이고, 주소 · 이름 · 이미지 파일만 바꾸면 돼요 (맞배너가 아니면 ♥ 만 지우기)
-          <a href="https://친구주소" target="_blank" rel="noopener" title="이름"><span class="bn-m">♥</span><span class="bn-f"><img src="images/banner-1.png" alt="이름" style="width:var(--bnw);height:var(--bnh);object-fit:cover"></span></a>
-          -->
-        </div></div>
       </section>
 
       <section class="ob-sec" data-ob-sec="n1224">
@@ -384,7 +357,7 @@
   <!-- 오른쪽: 모형 5개 · ▼▼ 교체 ① -->
   <nav class="ob-objs" aria-label="모형 5개">
     <button class="ob-obj" type="button" data-ob="pf" data-h1="성향" data-h2="PROFILE" data-ko="MIRAGE · CHARACTER · DREAM" data-song="One More Turn" data-len="3:43" data-bgm="music/one-more-turn.mp3" data-seed="11"><span class="no">01</span><svg viewBox="0 0 100 100"></svg><span class="nm">Key</span></button>
-    <button class="ob-obj" type="button" data-ob="hub" data-h1="HUB" data-h2="SUBJECT" data-ko="PROMPT · LINKS · BANNER" data-song="One More Turn" data-len="3:43" data-bgm="music/one-more-turn.mp3" data-seed="23"><span class="no">02</span><svg viewBox="0 0 100 100"></svg><span class="nm">Heart</span></button>
+    <button class="ob-obj" type="button" data-ob="hub" data-h1="HUB" data-h2="SUBJECT" data-ko="PROMPT · LINKS" data-song="One More Turn" data-len="3:43" data-bgm="music/one-more-turn.mp3" data-seed="23"><span class="no">02</span><svg viewBox="0 0 100 100"></svg><span class="nm">Heart</span></button>
     <button class="ob-obj" type="button" data-ob="n1224" data-h1="1224" data-h2="GHOST &amp; EMBER" data-ko="0 × EVE · AFTERMESS" data-song="When the Flame Goes Out" data-len="4:13" data-bgm="music/when-the-flame-goes-out.mp3" data-seed="37"><span class="no">03</span><svg viewBox="0 0 100 100"></svg><span class="nm">Lighter</span></button>
     <button class="ob-obj" type="button" data-ob="veil" data-h1="VEIL" data-h2="CHILDHOOD SWEETHEART" data-ko="DENVER × ODILE · WESTBRIDGE" data-song="Five More Minutes" data-len="3:05" data-bgm="music/five-more-minutes.mp3" data-seed="41"><span class="no">04</span><svg viewBox="0 0 100 100"></svg><span class="nm">Hockey stick</span></button>
     <button class="ob-obj" type="button" data-ob="nicoi" data-h1="NICOI" data-h2="MAREA" data-ko="NICCOLÒ × EVE · SICILY" data-song="파도" data-len="5:24" data-bgm="music/pado.mp3" data-seed="53"><span class="no">05</span><svg viewBox="0 0 100 100"></svg><span class="nm">Surfboard</span></button>
