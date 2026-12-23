@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>MIRAGE</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23a68aff' stroke-width='2.5'%3E%3Ccircle cx='10' cy='16' r='6'/%3E%3Cpath d='M16 16h13v6M24 16v4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>html, body { margin: 0; padding: 0; background: #f6f7f8; } body:has(.ob-root[data-theme="n1224"]) { background: #0c0a11; }</style>
+</head>
+<body>
+<!-- =================================================================
+     LUVINFO · LOVE SERIES (서브) · MUSIC BOX (도면 스타일)
+     왼쪽 = 손잡이 오르골 도면 (FIG.01) / 가운데 = 제목 · 펀치카드 (FIG.02) · 글 / 오른쪽 = 모형 5개
+     모형을 누르면 → 모형이 KEY SLOT 에 꽂히고 → 손잡이가 돌며 태엽이 감기고 → 펀치카드가 펼쳐져 흘러가고
+     → 그 노래가 나오고 → 카드 아래로 글이 뜸
+     01 열쇠 = 성향 · 02 하트 = 허브(프롬프트 · 링크 · 배너) · 03 라이터 = 1224 · 04 하키채 = 베일 · 05 서핑보드 = 니코이
+
+     ▼▼ 교체 ①: 노래 — 오른쪽 모형 버튼의 data-bgm="" 따옴표 안에 mp3 주소 (넣은 것만 노래가 나옴)
+        data-song = 곡 제목 · data-len = 주소가 없을 때 보일 곡 길이
+     ▼▼ 교체 ②: 페어 큰 사진 PAIR_*_IMAGE_URL · 캐릭터 사진 *_IMAGE_URL (없으면 빈 칸 표시)
+     ▼▼ 교체 ③: 허브 링크 주소 — href="#" 를 실제 주소로 (없으면 LINK PENDING)
+     ▼▼ 교체 ④: 허브 PROMPT 잠금 — data-lk 따옴표 안을 잠금 도구의 v1.… 문자열로
+     ================================================================= -->
+<div class="ob-root" id="ob-root" data-theme="none" tabindex="-1">
+<style>
+.ob-root, .ob-root *, .ob-root *::before, .ob-root *::after { box-sizing: border-box; }
+.ob-root {
+  --c: #2f6df6; --bg: #f6f7f8; --tx: #1b2b4d;
+  --line: color-mix(in srgb, var(--c) 28%, transparent); --faint: color-mix(in srgb, var(--c) 12%, transparent);
+  --sans: 'Pretendard', 'Pretendard Variable', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+  --mono: ui-monospace, 'SF Mono', 'Roboto Mono', Menlo, Consolas, 'Pretendard', 'Pretendard Variable', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', monospace;
+  --pad: clamp(18px, 2.4vw, 36px);
+  --mw: min(44vw, calc((100vh - 272px) * 1.23));
+  --objw: clamp(120px, 10vw, 156px);
+  position: relative; width: 100%; height: 100vh; height: 100svh; min-height: 640px;
+  overflow: hidden; overflow: clip; isolation: isolate;
+  color: var(--c); background: var(--bg); font-family: var(--sans);
+  -webkit-text-size-adjust: 100%; outline: none;
+  transition: color .6s, background-color .6s;
+}
+.ob-root[data-theme="pf"]    { --c: #2f7fe0; }
+.ob-root[data-theme="hub"]   { --c: #2448c8; }
+.ob-root[data-theme="n1224"] { --c: #a68aff; --bg: #0c0a11; --tx: #e6e0f4; --paper: #14111c; }
+.ob-root[data-theme="veil"]  { --c: #d63c76; --tx: #3d1626; }
+.ob-root[data-theme="nicoi"] { --c: #3f8a16; --tx: #1c2b10; }
+.ob-root button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+.ob-root a { color: inherit; }
+.ob-root svg { overflow: visible; }
+
+/* ── 테두리 · 눈금자 ── */
+
+/* ── 맨 위 ── */
+
+/* ── 왼쪽: 오르골 도면 ── */
+.ob-left { position: absolute; z-index: 3; left: var(--pad); top: 28px; bottom: 30px; width: var(--mw); display: flex; flex-direction: column; gap: 10px; }
+.ob-mech { position: relative; z-index: 2; flex: none; margin: auto 0; width: 100%; aspect-ratio: 640 / 520; }
+.ob-mech > svg { display: block; width: 100%; height: 100%; }
+.ob-mech .k { fill: none; stroke: var(--c); stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; transition: stroke .6s; }
+.ob-mech .k2 { fill: none; stroke: var(--c); stroke-width: .7; opacity: .6; }
+.ob-mech .hid { fill: none; stroke: var(--c); stroke-width: .9; stroke-dasharray: 4 3; opacity: .55; }
+.ob-mech .fl { fill: var(--bg); stroke: var(--c); stroke-width: 1.3; stroke-linejoin: round; transition: fill .6s; }
+.ob-mech .pin { fill: var(--c); }
+.ob-mech .ld { fill: none; stroke: var(--c); stroke-width: .8; }
+.ob-mech .dot { fill: var(--bg); stroke: var(--c); stroke-width: 1; }
+.ob-mech text { fill: var(--c); font: 500 12px var(--mono); letter-spacing: .2em; transition: fill .6s; }
+.ob-mech text.sm { font-size: 10px; letter-spacing: .1em; }
+.ob-slot { position: absolute; z-index: 3; width: 22%; aspect-ratio: 1; translate: -50% -50%; color: var(--c); pointer-events: none; }
+.ob-slot svg { display: block; width: 100%; height: 100%; }
+.ob-dial-r, .ob-plate { transform-box: fill-box; transform-origin: center; }
+.ob-root.is-playing .ob-dial-r { animation: ob-spin 9s linear infinite; }
+.ob-slot.is-click .ob-plate { animation: ob-click .4s cubic-bezier(.3,1.6,.5,1); }
+.ob-keyrot { position: absolute; inset: 0; z-index: 4; color: var(--c); pointer-events: none; opacity: 0; transition: opacity .2s; }
+.ob-keyrot.has-key { opacity: 1; }
+.ob-keybox { position: absolute; transform-origin: 50% 18%; }
+.ob-charm { position: absolute; width: 0; height: 0; }
+.ob-charm svg { position: absolute; top: 0; }
+.ob-keybox svg, .ob-fly svg { display: block; width: 100%; height: 100%; }
+.ob-fly { position: absolute; z-index: 30; pointer-events: none; color: var(--c); }
+
+/* 지금 도는 곡 */
+.ob-np { position: relative; }
+.ob-np-t { margin: 0 0 6px; font: 800 18px/1.15 var(--sans); letter-spacing: -.03em; color: var(--c); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ob-np-bar { position: relative; height: 1px; background: var(--line); }
+.ob-np-bar i { position: absolute; left: 0; top: -1px; height: 3px; width: 0; background: var(--c); }
+.ob-np-row { display: flex; align-items: center; gap: 6px; margin-top: 6px; font: 400 10.5px/1 var(--mono); letter-spacing: .1em; font-variant-numeric: tabular-nums; }
+.ob-np-row .sp { flex: 1; }
+.ob-np-row button { padding: 5px 8px; border: 1px solid var(--c); background: none; cursor: pointer; font: 500 10px/1 var(--mono) !important; letter-spacing: .14em; }
+.ob-np-row button:hover, .ob-np-row button[aria-pressed="true"] { background: var(--c); color: var(--bg); }
+
+/* ── 가운데: 제목 · 펀치카드 · 글 ── */
+.ob-stage { position: absolute; z-index: 3; top: 52px; bottom: 46px; left: calc(var(--pad) + var(--mw) + 30px); right: calc(var(--objw) + 28px); display: flex; flex-direction: column; overflow: hidden; }
+.ob-head { flex: none; padding-right: 8px; }
+.ob-h { display: flex; align-items: baseline; gap: .16em; margin: 0; white-space: nowrap; font: 900 clamp(44px, 5.4vw, 92px)/.95 var(--sans); letter-spacing: -.045em; text-transform: uppercase; }
+.ob-h .o { font-size: .42em; letter-spacing: -.02em; color: transparent; -webkit-text-stroke: 1.2px var(--c); }
+.ob-sub { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 16px 0 0; font: 500 10.5px/1.3 var(--mono); letter-spacing: .18em; text-transform: uppercase; }
+.ob-sub b { font-weight: 500; padding: 2px 6px; background: var(--c); color: var(--bg); }
+.ob-card { margin-top: 24px; }
+.ob-left .ob-card { margin-top: 4px; }
+.ob-left .ob-paper { height: clamp(70px, 10vh, 100px); }
+.ob-card-h { display: flex; justify-content: space-between; padding: 6px 10px; border: 1px solid var(--c); border-bottom: 0; font: 500 10px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; }
+.ob-paper-w { position: relative; border: 1px solid var(--c); background: var(--paper, #fff); overflow: hidden; transition: background-color .6s; }
+.ob-paper { height: clamp(96px, 14vh, 132px); background-repeat: repeat-x; clip-path: inset(0 100% 0 0); transition: clip-path 1.1s cubic-bezier(.6,0,.2,1); }
+.ob-root.is-open .ob-paper { clip-path: inset(0 0 0 0); }
+.ob-paper-w::before { content: ''; position: absolute; z-index: 1; left: 34px; top: 0; bottom: 0; width: 1px; background: var(--c); }
+.ob-paper-w::after { content: 'COMB'; position: absolute; z-index: 1; left: 40px; top: 6px; font: 500 8.5px/1 var(--mono); letter-spacing: .2em; }
+.ob-paper-e { position: absolute; inset: 0; display: grid; place-items: center; font: 500 10px/1 var(--mono); letter-spacing: .24em; color: var(--line); pointer-events: none; transition: opacity .4s; }
+.ob-root.is-open .ob-paper-e { opacity: 0; }
+.ob-card-f { display: flex; justify-content: space-between; margin-top: 6px; font: 400 9px/1 var(--mono); letter-spacing: .16em; opacity: .75; }
+.ob-body { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; margin-top: 26px; padding-right: 10px; color: var(--tx); transition: color .6s; }
+.ob-root.is-in .ob-h, .ob-root.is-in .ob-sub, .ob-root.is-in .ob-body { animation: ob-in .6s cubic-bezier(.2,.8,.2,1) both; }
+.ob-root.is-in .ob-sub { animation-delay: .06s; }
+.ob-root.is-in .ob-body { animation-delay: .9s; }
+
+/* ── 오른쪽: 모형 ── */
+.ob-objs { position: absolute; z-index: 5; top: 52px; bottom: 46px; right: 0; width: var(--objw); display: grid; grid-template-rows: repeat(5, 1fr); border-left: 1px solid var(--c); }
+.ob-obj { position: relative; display: grid; place-items: center; padding: 0; border: 0; border-bottom: 1px solid var(--line); background: none; cursor: pointer; color: var(--c); transition: background .25s; }
+.ob-obj:last-child { border-bottom: 0; }
+.ob-obj::before { content: ''; position: absolute; left: -1px; top: 50%; width: 9px; height: 1px; background: var(--c); }
+.ob-obj svg { width: 78%; height: 78%; opacity: .55; transition: opacity .25s, scale .3s, translate .3s; }
+.ob-obj .no { position: absolute; left: 12px; top: 10px; font: 500 10px/1 var(--mono); letter-spacing: .14em; }
+.ob-obj .nm { position: absolute; left: 12px; bottom: 9px; white-space: nowrap; font: 500 9.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.ob-obj:hover svg, .ob-obj:focus-visible svg { opacity: 1; scale: 1.06; }
+.ob-obj:focus-visible { outline: none; background: var(--faint); }
+.ob-obj.is-out { background: var(--faint); }
+.ob-obj.is-out svg { opacity: .18; }
+.ob-obj.is-out .nm::after { content: ' · IN'; }
+.ob-ic { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ob-ic .f { fill: currentColor; stroke: none; }
+.ob-ic .d { stroke-dasharray: 3 3; }
+
+/* ── 본문 ── */
+.ob-sec { display: none; max-width: 860px; }
+.ob-sec.is-on { display: block; }
+.ob-body p { margin: 0 0 11px; font-size: 14px; line-height: 1.8; word-break: keep-all; }
+.ob-root .ob-em { color: var(--c); font-weight: 700; }
+.ob-lb { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font: 500 10.5px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--c); }
+.ob-lb::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.ob-row { display: grid; grid-template-columns: 130px 1fr; gap: 0 22px; padding: 14px 0 4px; border-top: 1px solid var(--line); }
+.ob-row > .ob-lb { margin-top: 5px; }
+.ob-row > .ob-lb::after { content: none; }
+.ob-name { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.ob-name b { font: 900 36px/1 var(--sans); letter-spacing: -.04em; color: var(--c); }
+.ob-name span { font: 500 11px/1 var(--mono); letter-spacing: .12em; }
+.ob-cc-ph.ob-pair-ph { aspect-ratio: 3 / 2; margin: 0 0 18px; }
+.ob-q { margin: 0 0 30px; padding: 14px 18px; border: 1px solid var(--c); }
+.ob-q p { margin: 0 !important; font: 700 clamp(17px, 1.5vw, 22px)/1.5 var(--sans) !important; letter-spacing: -.03em; color: var(--c); word-break: keep-all; }
+.ob-q.is-long p { font: 600 clamp(15px, 1.15vw, 17px)/1.85 var(--sans) !important; letter-spacing: -.015em; }
+.ob-q.is-long p.tr { margin-top: 10px !important; font: 500 13px/1.75 var(--sans) !important; color: var(--tx); }
+.ob-q small { display: block; margin-top: 10px; font: 500 10px/1.3 var(--mono); letter-spacing: .14em; color: var(--c); }
+.ob-cc-g { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 30px; }
+.ob-cc-ph { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border: 1px solid var(--c); background: repeating-linear-gradient(45deg, var(--faint) 0 1px, transparent 1px 8px); }
+.ob-cc-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ob-cc-ph.is-empty img { display: none; }
+.ob-cc-ph::after { content: attr(data-fig); position: absolute; left: 8px; top: 8px; padding: 3px 5px; background: var(--bg); font: 500 9px/1 var(--mono); letter-spacing: .14em; color: var(--c); }
+.ob-cc-n { margin: 12px 0 5px; font: 900 22px/1.1 var(--sans); letter-spacing: -.035em; color: var(--c); }
+.ob-cc-n small { display: block; margin-top: 5px; font: 500 11.5px/1 var(--sans); letter-spacing: 0; color: var(--tx); }
+.ob-cc-m { margin: 0 0 6px !important; font: 500 10.5px/1.6 var(--mono) !important; letter-spacing: .04em; color: var(--c); }
+.ob-cc-q { margin: 0 !important; font: 600 13.5px/1.55 var(--sans) !important; }
+.ob-tiles { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 1px solid var(--c); border-left: 1px solid var(--c); margin-bottom: 28px; }
+.ob-tile { display: flex; flex-direction: column; gap: 8px; min-height: 92px; padding: 12px; border: 0; border-right: 1px solid var(--c); border-bottom: 1px solid var(--c); background: none; text-align: left; text-decoration: none; cursor: pointer; color: var(--c); transition: background .2s, color .2s; }
+.ob-tile:hover, .ob-tile:focus-visible { outline: none; background: var(--c); color: var(--bg); }
+.ob-tile .no { font: 500 9.5px/1 var(--mono); letter-spacing: .16em; }
+.ob-tile b { margin-top: auto; font: 900 20px/1 var(--sans); letter-spacing: -.035em; text-transform: uppercase; }
+.ob-tile small { font: 500 10px/1.2 var(--mono); letter-spacing: .06em; }
+.ob-tile.is-pending { opacity: .45; pointer-events: none; }
+.ob-sub2 { display: none; margin-bottom: 28px; }
+.ob-sub2.is-on { display: block; }
+.ob-sub2-h { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; }
+.ob-back { padding: 6px 9px; border: 1px solid var(--c); background: none; cursor: pointer; color: var(--c); font: 500 10px/1 var(--mono) !important; letter-spacing: .14em; }
+.ob-back:hover { background: var(--c); color: var(--bg); }
+.ob-sub2-t { margin: 0; font: 900 20px/1 var(--sans); letter-spacing: -.035em; text-transform: uppercase; color: var(--c); }
+.ob-slotbox { padding: 6px 0 0; }
+.banners { --bnw: 200px; --bnh: 40px; counter-reset: bn; display: flex; flex-wrap: wrap; gap: 18px 14px; min-height: 40px; }
+.banners a { counter-increment: bn; position: relative; display: inline-flex; flex-direction: column; gap: 5px; padding: 0 0 6px; color: var(--c, #2f6df6); text-decoration: none; transition: translate .25s; }
+.banners a::before { content: 'SLOT ' counter(bn, decimal-leading-zero); display: flex; justify-content: space-between; font: 500 9px/1 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: .22em; }
+.banners a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; border: solid var(--c, #2f6df6); border-width: 0 1px; background: linear-gradient(var(--c, #2f6df6), var(--c, #2f6df6)) center / 100% 1px no-repeat; opacity: .45; }
+.banners .bn-f { position: relative; display: block; padding: 3px; border: 1px solid color-mix(in srgb, var(--c, #2f6df6) 35%, transparent); background: var(--bg, #f6f7f8); transition: border-color .25s; }
+.banners .bn-f::after { content: ''; position: absolute; inset: 3px; background: var(--c, #2f6df6); mix-blend-mode: screen; pointer-events: none; transition: opacity .3s; }
+.banners img { display: block; filter: grayscale(1) contrast(1.15); transition: filter .3s; }
+.banners .tb { display: grid; place-items: center; width: var(--bnw); height: var(--bnh); padding: 0 10px; border: 1px dashed var(--c, #2f6df6); color: var(--c, #2f6df6); font: 700 12px/1.2 -apple-system, 'Pretendard', 'Malgun Gothic', sans-serif; letter-spacing: .02em; text-align: center; overflow: hidden; }
+.banners .bn-f:has(.tb)::after { display: none; }
+.banners a:hover { translate: 0 -2px; }
+.banners a:hover .bn-f { border-color: var(--c, #2f6df6); }
+.banners a:hover .bn-f::after { opacity: 0; }
+.banners a:hover img { filter: none; }
+.banners a:hover .tb { background: var(--c, #2f6df6); color: var(--bg, #f6f7f8); border-style: solid; }
+.banners a:focus-visible { outline: 1px solid var(--c, #2f6df6); outline-offset: 3px; }
+.banners .bn-m { position: absolute; top: 0; right: 0; display: flex; align-items: center; gap: 4px; font: 500 9px/1 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: .22em; color: var(--c, #2f6df6); }
+.banners .bn-m:empty { display: none; }
+.banners .bn-m::after { content: 'MUTUAL'; }
+.banners .bn-m, .banners .bn-m .mut { font-size: 9px; }
+.banners a:has(.bn-m:not(:empty)) .bn-f { border-style: solid; border-color: var(--c, #2f6df6); }
+.ob-idle { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--c); }
+.ob-idle button { display: grid; grid-template-columns: 50px 1fr auto; align-items: baseline; gap: 10px; width: 100%; padding: 13px 0; border: 0; border-bottom: 1px solid var(--line); background: none; cursor: pointer; text-align: left; color: var(--c); transition: padding .2s; }
+.ob-idle button:hover { padding-left: 8px; }
+.ob-idle span, .ob-idle em { font: 500 10.5px/1 var(--mono); letter-spacing: .14em; font-style: normal; }
+.ob-idle b { font: 900 20px/1 var(--sans); letter-spacing: -.035em; text-transform: uppercase; }
+.ob-root .lk-box { margin: 0 0 16px; padding: 20px 16px 16px; border: 1px dashed var(--c); text-align: center; font-size: 13px; color: var(--tx); }
+.ob-root .lk-box::before { content: 'SEALED'; display: block; margin-bottom: 10px; font: 500 10px/1 var(--mono); letter-spacing: .3em; color: var(--c); }
+.ob-root .lk-box form { display: flex; gap: 6px; justify-content: center; margin-top: 12px; }
+.ob-root .lk-box input { width: 160px; padding: 9px; border: 1px solid var(--c); border-radius: 0; outline: none; background: var(--bg); color: var(--c); font: 500 12px/1 var(--mono); letter-spacing: .14em; text-align: center; }
+.ob-root .lk-box button { padding: 9px 14px; border: 0; background: var(--c); color: var(--bg); cursor: pointer; font: 500 10px/1 var(--mono); letter-spacing: .2em; }
+.ob-pm { margin: 0 0 14px; border: 1px solid var(--line); }
+.ob-pm-h { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.ob-pm-h b { font: 500 11px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--c); }
+.ob-pm-h button { padding: 5px 9px; border: 1px solid var(--c); background: transparent; color: var(--c); cursor: pointer; font: 500 9.5px/1 var(--mono); letter-spacing: .2em; }
+.ob-pm-h button.is-ok { background: var(--c); color: var(--bg); }
+.ob-pm-t { margin: 0 !important; padding: 12px; white-space: pre-wrap; word-break: break-word; font: 400 12px/1.7 var(--mono) !important; color: var(--tx); user-select: all; }
+.ob-root .lk-box .e { min-height: 16px; margin: 8px 0 0 !important; font-size: 12px !important; color: var(--c) !important; }
+
+.ob-sub span { letter-spacing: .1em; }
+.ob-q small, .ob-name span, .ob-idle em, .ob-tile small { letter-spacing: .02em; }
+
+@keyframes ob-spin { to { rotate: 360deg; } }
+@keyframes ob-click { 0% { scale: 1.25; } 100% { scale: 1; } }
+@keyframes ob-in { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .ob-root * { animation-duration: 1ms !important; animation-delay: 0s !important; transition-duration: 1ms !important; } }
+
+@media (min-width: 861px) and (max-width: 1180px) {
+  .ob-root { --mw: min(38vw, calc((100vh - 272px) * 1.23)); }
+  .ob-row { grid-template-columns: 1fr; }
+  .ob-tiles { grid-template-columns: 1fr 1fr; } .ob-tile:first-child { grid-column: 1 / -1; }
+}
+/* ── 모바일: 도면 / 모형 줄 / 제목 · 카드 · 글 ── */
+@media (max-width: 860px) {
+  .ob-root { --mw: 100vw; --pad: 14px; --mk: 74vw; --mh: calc(var(--mk) * 520 / 640); min-height: 600px; }
+  .ob-left { display: contents; }
+  .ob-mech { position: absolute; left: calc((100vw - var(--mk)) / 2); top: 10px; width: var(--mk); }
+  .ob-np { position: absolute; z-index: 4; left: 14px; top: 12px; width: 52vw; }
+  .ob-card-h [data-ob-figr] { display: none; }
+  .ob-np-t { font-size: 13px; margin-bottom: 6px; }
+  .ob-np-row { margin-top: 5px; }
+  .ob-np-row .t, .ob-np-row [data-ob-step] { display: none; }
+  .ob-objs { top: calc(30px + var(--mh)); bottom: auto; left: 0; right: 0; width: auto; height: 74px; grid-template-rows: none; grid-template-columns: repeat(5, 1fr); border-left: 0; border-top: 1px solid var(--c); border-bottom: 1px solid var(--c); }
+  .ob-obj { border-bottom: 0; border-right: 1px solid var(--line); }
+  .ob-obj:last-child { border-right: 0; }
+  .ob-obj::before { display: none; }
+  .ob-obj { height: 72px; }
+  .ob-obj svg { width: 46px; height: 46px; }
+  .ob-obj .no { left: 6px; top: 6px; font-size: 9px; }
+  .ob-obj .nm { display: none; }
+  .ob-stage { top: calc(30px + var(--mh) + 74px); bottom: 0; left: 0; right: 0; padding: 22px 16px 60px; display: block; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+  .ob-body { overflow: visible; margin-top: 30px; padding-right: 0; }
+  .ob-head { padding-right: 0; }
+  .ob-h { font-size: 15vw; }
+  .ob-h .o { -webkit-text-stroke-width: .8px; }
+  .ob-mech .ks { display: none; }
+  .ob-row { grid-template-columns: 1fr; }
+  .ob-tiles { grid-template-columns: 1fr 1fr; } .ob-tile:first-child { grid-column: 1 / -1; }
+}
+</style>
+
+
+  <!-- 열쇠 + 키링 그림 (SVG) — 오른쪽 버튼 · 꽂힌 열쇠가 같이 씀 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <g id="ob-key" class="ob-ic"><circle cx="44" cy="18" r="11"/><circle cx="44" cy="18" r="4.5"/><path d="M55 15.5H94V20.5H55"/><path d="M59 13V23M63 13V23"/><path d="M80 20.5V29H85V25H89V20.5"/></g>
+      
+    </defs>
+    <symbol id="ob-c-hub" viewBox="0 0 100 100"><g class="ob-ic"><circle cx="50" cy="5" r="4"/><path d="M50 9V33"/><path d="M50 94C22 72 8 55 13 37C18 21 37 17 50 33C63 17 82 21 87 37C92 55 78 72 50 94Z"/><path class="d" d="M50 83C29 66 19 53 22 40C26 29 40 27 50 40C60 27 74 29 78 40C81 53 71 66 50 83Z"/></g></symbol>
+    <symbol id="ob-c-n1224" viewBox="0 0 100 100"><g class="ob-ic"><circle cx="50" cy="8" r="4"/><path d="M51 12L62 24"/><g transform="translate(12 0)"><rect x="10" y="52" width="36" height="44" rx="4"/><path d="M10 59H46"/><rect x="14" y="34" width="28" height="18"/><circle cx="20" cy="40" r="2"/><circle cx="28" cy="40" r="2"/><circle cx="36" cy="40" r="2"/><circle cx="20" cy="47" r="2"/><circle cx="28" cy="47" r="2"/><circle cx="36" cy="47" r="2"/><path d="M46 52L66 46L62 20L44 26Z"/><path d="M28 4C33 12 40 16 37 25Q34 32 28 32Q22 32 20 25C17 16 25 12 28 4Z"/><path d="M28 15C30 19 33 21 31.5 25Q29.5 28 27 25C26 22 27.5 19 28 15Z"/></g></g></symbol>
+    <symbol id="ob-c-veil" viewBox="0 0 100 100"><g class="ob-ic"><circle cx="50" cy="4.5" r="3.5"/><path d="M47 8L54 8L50 78Q48 93 33 94L13 94Q7 94 8 88Q9 83 15 83L33 83Q42 83 43 75Z"/><path d="M47 15H54M47 20H54M46.5 25H53.5"/></g></symbol>
+    <symbol id="ob-c-nicoi" viewBox="0 0 100 100"><g class="ob-ic"><circle cx="50" cy="4.5" r="3.5"/><path d="M50 8C66 26 66 72 58 94Q50 98 42 94C34 72 34 26 50 8Z"/><path class="d" d="M50 13V92"/><path d="M38 42H62"/><path d="M50 80L46 89H54Z"/></g></symbol>
+  </svg>
+
+  <!-- 왼쪽: 오르골 도면 -->
+  <div class="ob-left">
+  <div class="ob-mech" data-ob-mech>
+    <svg viewBox="0 0 640 520" aria-hidden="true"><g data-ob-static></g><g data-ob-dyn></g><g data-ob-labels></g></svg>
+    <div class="ob-slot" data-ob-slot aria-hidden="true"><svg viewBox="0 0 100 100"><g class="ob-ic">
+      <circle class="ob-dial-r d" cx="50" cy="50" r="48"/>
+      <path d="M50 8V15M50 85V92M8 50H15M85 50H92"/>
+      <path class="d" d="M8 60A43 43 0 0 0 40 92"/><path d="M36 88.5L41 92.5L36.5 96.5"/>
+      <g class="ob-plate"><circle cx="50" cy="50" r="33"/><circle cx="50" cy="50" r="28"/><circle cx="50" cy="27" r="2"/><circle cx="50" cy="73" r="2"/><path d="M54 45.5A5 5 0 1 1 54 54.5L36 52.5V47.5Z"/></g>
+    </g></svg></div>
+    <div class="ob-keyrot" data-ob-keyrot aria-hidden="true"><span class="ob-keybox" data-ob-keybox></span><span class="ob-charm" data-ob-charm><svg viewBox="0 0 100 127.6"></svg></span></div>
+  </div>
+  <div class="ob-np">
+    <p class="ob-np-t" data-ob-songt>모형을 골라 꽂아 주세요</p>
+    <div class="ob-np-bar"><i data-ob-bar></i></div>
+    <div class="ob-np-row"><span data-ob-cur>0:00</span>&nbsp;/&nbsp;<span data-ob-len>0:00</span><span class="sp"></span><button type="button" data-ob-step="-1" aria-label="이전">‹</button><button type="button" data-ob-step="1" aria-label="다음">›</button><button type="button" data-ob-bgm aria-pressed="false" aria-label="소리 켜기 / 끄기"><span data-ob-bgmt>SOUND</span></button></div>
+  </div>
+  </div>
+
+  <!-- 가운데 -->
+  <main class="ob-stage" data-ob-stage>
+    <div class="ob-head">
+    <h2 class="ob-h"><span data-ob-h1>MIRAGE</span><span class="o" data-ob-h2>INFO</span></h2>
+    <p class="ob-sub" data-ob-sub><b>MUSIC BOX</b><span>05 KEYS · 1224 · VEIL · NICOI</span></p>
+    <div class="ob-card">
+      <div class="ob-card-h"><span data-ob-figl>FIG. 02 — PUNCH CARD</span><span data-ob-figr>15 NOTE · 33 BPM</span></div>
+      <div class="ob-paper-w"><div class="ob-paper" data-ob-paper></div><div class="ob-paper-e">INSERT A KEY TO UNROLL</div></div>
+      <div class="ob-card-f"><span>← FEED</span><span data-ob-feed>0000 MM</span></div>
+    </div>
+    </div>
+    <div class="ob-body">
+      <section class="ob-sec is-on" data-ob-sec="idle">
+        <ol class="ob-idle">
+          <li><button type="button" data-ob-go="pf"><span>01</span><b>Key</b><em>성향</em></button></li>
+          <li><button type="button" data-ob-go="hub"><span>02</span><b>Heart</b><em>Hub</em></button></li>
+          <li><button type="button" data-ob-go="n1224"><span>03</span><b>Lighter</b><em>1224</em></button></li>
+          <li><button type="button" data-ob-go="veil"><span>04</span><b>Hockey stick</b><em>Veil</em></button></li>
+          <li><button type="button" data-ob-go="nicoi"><span>05</span><b>Surfboard</b><em>Nicoi</em></button></li>
+        </ol>
+      </section>
+
+      <section class="ob-sec" data-ob-sec="pf">
+        <div class="ob-row"><div class="ob-lb">01 Profile</div><div>
+          <p class="ob-name"><b>MIRAGE</b><span>성인 여성 · 서브 캐릭터 백업용</span></p>
+          <p>건강 이슈로 타임라인 확인이 불규칙하고 멘션 스루하는 경우 잦습니다.</p>
+          <p>비밀번호는 트위터 계정 생일 4자리 <b class="ob-em">(MMDD)</b></p>
+          <p>본명·비설·NSFW 언급 및 AI 생성물 업로드 有</p>
+          <p>AI 생성물에 카피라이트를 기재해서 업로드 하는 건 <b class="ob-em">NG</b></p>
+        </div></div>
+        <div class="ob-row"><div class="ob-lb">02 Dream</div><div>
+          <p>해당 계정에서 언급되는 캐릭터는 <b class="ob-em">0 제외 CBC OPEN</b></p>
+          <p>0은 <b class="ob-em">CBC ONLY</b> 성향이나 큰 배려는 필요 없습니다. 많이 예민한 편은 아니나, 굳이 타임라인 밖의 일로 스트레스 받고 싶지 않으니 가능한 유입하지 않아주셨으면 합니다.</p>
+          <p>본계정과 배려리스트를 공유하고 있으며, 선호 및 성향에 따라 리스트 기재해 주셔도 괜찮습니다.</p>
+          <p>외형을 공유하되 세계관과 설정에 따라 세부 설정에 차이가 있는 페르소나 有</p>
+          <p>AFTERMESS의 경우, 로그에 친구들의 페어나 페르소나가 등장합니다.</p>
+        </div></div>
+        <div class="ob-row"><div class="ob-lb">03 Timeline</div><div>
+          <p>드림 및 로그 누수 위주의 타임라인을 구성 중이며, AI 생성물 업로드가 주가 되는 계정보다는 비슷한 성향의 계정과 연결되는 것을 선호합니다.</p>
+        </div></div>
+        <div class="ob-row"><div class="ob-lb">04 NG</div><div>
+          <p>미성년자 · 남성 · 수동 공격 · 로그 누수 하나 없이 에셋만 백업하는 계정 · AI 생성물이 바이럴 타는 걸 방치하는 분</p>
+        </div></div>
+      </section>
+
+      <section class="ob-sec" data-ob-sec="hub">
+        <div class="ob-tiles">
+          <!-- ▼▼ 교체 ③ -->
+          <button class="ob-tile" type="button" data-ob-subopen="prompt"><span class="no">P-01 · SEALED</span><b>Prompt</b><small>베일 · 1224 · 니코이</small></button>
+          <a class="ob-tile" data-ob-link href="https://burns.love" target="_blank" rel="noopener"><span class="no">L-02 ↗</span><b>Burns</b><small data-ob-url>@</small></a>
+          <a class="ob-tile" data-ob-link href="https://x.com/mirageve" target="_blank" rel="noopener"><span class="no">L-03 ↗</span><b>Account</b><small data-ob-url>@</small></a>
+        </div>
+<div class="ob-sub2" data-ob-sub2="prompt">
+          <div class="ob-sub2-h"><button class="ob-back" type="button" data-ob-subclose>← BACK</button><h3 class="ob-sub2-t">Prompt</h3></div>
+          <p>캐릭터 프롬프트는 저 이외 다른 분께 사용하지 말아주세요.</p>
+          <!-- 프롬프트 잠금: 1224 / 베일 / 니코이 -->
+          <div class="ob-lb">1224</div><div data-lk="v1.+UxCJN+gkdthLWjZq8gAwA==.WZ23XGly7Q2MR1A6.hb0HytDY/yPj2tjXh+T6iCObjN1+dnVfIhWdMoiNOfVUYGXNT4+pHjb1QKIOSXTUUkJyguPjFtajfLKNgbWpjYBYyMz5dZ/uic8wYd3NK7BWI0aGdlU6af91p8pTssOpA5+/EZTHtY/SPo0wZhUHHDeCpM57AwYjswMsFXqg+3QIHsui7su3WLc5xJLAxd8ZOWncWsus//xo88p+fvfKgV+HXfk5P1RnSAABYrowOYQeZko+JhNbLmdlHGeTHZ4wK0tD9tiohLznagowlGrinS2yL2odw8tdXre3nFBGNM4M5xeIX0VAuWqOnDT6nT7Pie8Zwghaf2OKDV7UcedMe5//r42zTPqpgJcJawgRDK/nQHEZRmt62kIYoi2JlVPNktTHPtgEdcbhOE9X6xLOafA0BzPbB3sUIBq73bbyZI22RioLgWRHHk7A7ZHd1hY3wIrBd5ZhlZ4+hU4Kca7sqWQwq1FqCTbVzsQ51b65oE+LQj4gUmQsyJd7ppgw/aOmX5lxW3H86mriAlJsaHyqCVUACf8AQj5X8arUnWQvS4L/JrxXnq/AUCMaiPILEwh6YYPD6bM+DC+q443EQKbZABwZpTCUpgNwFJbINclrkWY/98ZIyv5AQO5ZT/vF9fXIAW6c7MI9NPH8ZpUuMSSTLuN7t7SgrPfMaunWHkwYTPPpVGLf/sMtoXUqxfu2HEt7Dgg7/m8VYU9L49Vq6DYm6bMCY3mJSwpjnobkSMD3HmSpLnSpgx8k8rDyw4oyuAT1bgmmchlzNlUO4VCnGG+duRIIVASc4/moSYJn+5Um9af7zSk2DtLjEyHaCBTgQJ0F+OBCR5p8VLgOINntsSPhC7E21+r6RFGQzrlUXSxpo3d76QeDRDKe/t+yn6yKfnuz1t/T9fQV4BQvDACDUSIIcU+50HAToYU8/Q1HBakmd11ZskLO/4zdclFaX7TRaOZS8FHNSUR9X3SSZ9tgevLQ37tDX8ZgO1Bo6eBWpf1YiL41+flmH6ALBnEHwyQZSHr5N6tvRyZtuhOTQzHEcfUwLXz+qmsYfRJYKgMbtGvJT3BRvN1Wzn7F9rDaBcH/a4e7rboehZWq30x8h7xoBNMlwYHRKr2vlFOYKlJkUCeNIJoAeZIZL2F1xEORJ1IBwMhJ/3S2MaXPYF7DGlsEpY0KVp8U86I68QvlUVQdwJz4lzWqr1AqS0F2t+Jtb/3twrE0g4EDkj3GIKGG40VjzpEJRw9vC2xNDLwCumTJ4ysbMExd5rwHDSr98xW9Ho53iMYZA5uYkpEbjwpUYPVsDSgNAJgGhwmcmsg25J6QtBpXUgrXOlA6GrolDy+1GILLKTc3g50vuj0VGnstNhorL+eClVW9umtPwY+W+PFpez2Hd+rBZItQh+f5tQtWJ42Pb9Bo2ncZPwUggwAzr4KKMn0/bQr5nsEqCi1FU6F5KI1ypt7Me2AAJI1T88wYy2IUBTIP/y7C4ts4KRpKR+TrV7f6lOAAhde/AtpYKVrhL0R6kCjyNQL+N/FjKX6Sr2Bfx7iGeJ1gj2NNpk0ioWiwcNXt/J+vMzGh/rNqbiV4nexCRqFXbJO0MrRKN+jEywhC9ae4px4lGb74d8UwMQBDKGLLug1oaI1R"></div>
+          <div class="ob-lb">Veil</div><div data-lk="v1.NXe1zWEzReek/AwRG3wpEw==.okG4a/6dLrUhJrOH.kjEWNrbNUHDAqxeH6qAmNHCqVuWaJznVGXQSrz82kVMQEQ8rK3AjmjB/2vqA84TL9lbCMsWnjIKhOC3ooAuUZNdobRk7wDQYf3BRDTGzTliHCcdjbs++QDQzZAKuZU6CSKQcBH9BD18O1GXvSGaSDRslINTfeG4G4njilWmfiR0OVgA+UXlv2Br4gH1GcuwqQDTV9sCbLAKNLji2d9v8zeMrn3zk5gHZVRUe4iM3xmnxSk1+QySGN5Se46QFfqQI+Hwb8BNL4jyAGU94j+5Gf86lb7LFTWHzVFu5lccXXmV9tNv+OiuAe6bDMSo6g2O/F+42RhuxdYvwmPx4K9/V36duLD4FgZ7wWUbmzRuMWVtVvTDFdPEDJvLe442G6pDojrMecTNFTJOHX7ZP1+/yiNIro5y8pBb6Jr0mA/I6/qpbEIDPHulGnOstMWt/GZNX13xy6bTgkSmD4wyg9J3ZprEaaCIC7i1qxFDEXaCz+MtZjSdS9B6bpAVSmAgKaBku6VZnPjcEcUnJe74oRqWHG2eF7G/muqR+mCCAmh0EITKQk0ggqc5PiYPgXNrxffEVRSY/huouwFdaYRx96AxGWa4VzxwvcIBTj/RP7QHPPjdiN3vLfNPQ8QH88dpwF6YkwvkBg09D2niUWIHkEcCqQqsbSj/+tQ5FdRtF4UhoSKQhejI2ua5A9cyntBa6HBuyEuo+8+Sp0hXiAw0JiuGZfpMf5njRJD7JYthJbo2TjwdEFzxlz24SKpUGMyfKJqzDHZtaCAv4RiVTJkM6tuUAZsL5q+y5SLmoRQ81H6hQBP4WnWw7f/9dR6HCVH+R1Kw5Gmc/8bnaSbu9R+/qsnlivPjJf40cz1gvdExPXoy4PJ6uJnLUEQR8rlpPswAwsroYmJIDer5hmD9A6DA7MFaXbZorSGbuYcRwUy3iFoxg3o4Cj605csxB7dLKSOVCa7WnnJxUZ0tcipRQ21GXpKPOnAUS6NzFzez+GATezKuPF9E8YujSdQ+JS8CRkOg+mw08hX36SppKRAWj/DMg4ZBcSiN/mSPWRG7LF+QKPqhwx+ShOnlUCOEzy0a7nxhWoOuSbYJrYF8z0ySa7opI6pBVo8j+LTttnPxLL6Jr6CA8dA69Iy5wUW/eDQGi1Nrlek0xW/fY7eLStfcLZ7PYU+WqXdAlu6iZEuyV8urBsi8G+LysY19bam9JIFCrLajH9Z8zxcJ+XgHSg40oTK6d4taLMYGhcmlFpR+0JEkakGTcQy0fAnDrEI4GV0tEKAUFvqXMi3O3Zni0rLxKeeC244+6vlzexegUIfCqybGO50I9gLoxwd6DuxgEY2zkuXeok2Zw7saoQxH5BQmW0lb7eKiSLFfTZOSIL8VLY/E6tlivG2ckTl9fS1y7ec6tuRgyI+GXsyaJ/UK3Xi5tDFdprzCJYCO9ChxN+lxbrPqaZrRkPehupn/Idr3LAtKsSlw0eohHtTPIrdhyLEJYIwBuKfm8kk4SPafNxhlqDDn+PYWGTyOnObXNXwLIV+Y6+cbazg2i94+DcYa1whM="></div>
+          <div class="ob-lb">Nicoi</div><div data-lk="v1.OqqBx+YbHuZh8gQgTE9cDQ==.Wp29Wg6QJ/d/dUTT.uwbJ/JTTcINqArTy5T41l79YN47AV+ntd/dkoESbMBUG0mq/ngbU5UBdY6VHxHU7Pt28n1Vhu/tdTJF6SzGrl/OStJyTiWoYKsbzcQ2VQbO5eG79NhpWJFbi/2ZmOB9gFr+Ip/GO1FF0G0LTCCLOa5AnvBNz9+Dbbte+M6N9tQSaAAWjA8HJ8hos02vq2uUaKRWCkJuEfi63lGoO6XdYHVI5JDHPeOPt/t2am5qgGqXmcu4XdokHLJM3n30UBVt7+KtrSp2+YTC3dJTeJw2Sdm9owIscPRpZ9QfLwcGvJO2V2H8XVg0TpiwGd5+5NYUOWdArWDA/LDpTcCd3CwZM1Y0CvWNIHc5HfslXHzkMATeMvcNo/tjSbWYogJVHKC4tfJiNvJ+NVhbrwc2wp1anAAqQyKwgaJbbVfLnnkgLsSZvxTWG+F+aKjMYz1ykzzUDIPL1ve69jRJkMvBFTNvsIlUHUN0cL+5l5cwuN7yKCEVnYMA3dlvh9XSTxr50tYufeaHk9aE/it9LXw/ZAq2Z9I6/s9QRxrpDvW6ZiZxUZJp8EKQVKn0s5HBXftuNjis9/ZktbOsGHLW00j7Hfk/6uJa7zacD+ks+ICRIcTkoyFjwojVSpi6XV2dVD28vzk92fNjjvHq1daAEvcdT+opJSKVjd/rcj7ulgKNnay50nJ/ACO7sCaCmme19wDjdpu1DVfMoKAc0Zp/H/rTHAet9JdIs3/4gqHICCrOTtzEtUSmsyQSNA4XC/nOJ9Hqc7UO2oNxRP99eOi2HV44sLBcSyYZI+3v81H4IKQjF+KcFKGZrQBZCoHSKoN7kodm+EVhIKt0mxoUHk9JhmFzfY3IBQmF3gtOwIcr0sOzATlTIQV+gdl+Yhh5SMQqKUJHODFYVi0aSZ3jIFCtsySiT0N5QncjhBVH8nZap9gBJILqwqKF/5Rjzq7KgUC6fVFiYmp24RqPa+A8WzVNNmsv9TaTYN1yNKU5it/UQzsk2gSAX0bZj6TZ1SOsxCmn6aPtyNAPrrQRRzLwsgy9OyGpJZ+Txt7TqU86onYXuW0S4cuATkwBS9UjubQUfVF+Ma9ubQkm4xnoOwOP51NGsmog2Aw7QOmvdjTBNut9fM4ng1HGK7o2+LUH9q4SAJVrhbpcPG+VR5vlvMQFPeVcHWuCFHCzdUwC3BaGYuGFs/XUvH4TxCf1s7gTdM+mf1mujQrSCmfOX+Ev2Gg=="></div>
+        </div>
+        <div class="ob-lb">Banner</div>
+        <div class="ob-slotbox"><div class="banners">
+          <!-- 친구 배너 자리: 아래 한 줄을 복사해서 이 설명 밑에 붙이고, 주소 · 이름 · 이미지 파일만 바꾸면 돼요 (맞배너가 아니면 ♥ 만 지우기)
+          <a href="https://친구주소" target="_blank" rel="noopener" title="이름"><span class="bn-m">♥</span><span class="bn-f"><img src="images/banner-1.png" alt="이름" style="width:var(--bnw);height:var(--bnh);object-fit:cover"></span></a>
+          -->
+        </div></div>
+      </section>
+
+      <section class="ob-sec" data-ob-sec="n1224">
+        <div class="ob-cc-ph ob-pair-ph" data-fig="FIG. 03 — 0 × EVE"><img data-ob-photo src="images/1224-pair.jpg" alt="0 × 이브"></div>
+        <div class="ob-q is-long"><p>스스로에게 묻는다. 고작 입술 끝이 맞닿았다 떨어지는 이 가벼운 충돌 하나가 왜 대륙 간 탄도미사일의 궤적을 계산할 때보다 더 집요하게 뇌리를 어지럽히는가. 원금 회수는커녕 만날 때마다 복리로 불어나는 미수금 장부를 덮어버리지 못하는 이유는 결국 채권자 스스로가 이 파산 직전의 거래를 끝낼 생각이 추호도 없기 때문이 아니던가.</p><small>— 0</small></div>
+        <div class="ob-cc-g">
+          <article><div class="ob-cc-ph" data-fig="FIG. 03-A" style="aspect-ratio:832/1216"><img data-ob-photo src="images/1224-zero.jpg" alt="0" style="object-position:25% 50%;transform-origin:50% 35%;transform:translate(0,8%) scale(1.25)"></div><h4 class="ob-cc-n">0 · Burns Rowe<small>번즈 로우</small></h4><p class="ob-cc-m">W.W COMMANDER</p><p class="ob-cc-q">“스스로의 입장에 대해 아직 모르는 모양이야.”</p></article>
+          <article><div class="ob-cc-ph" data-fig="FIG. 03-B" style="aspect-ratio:832/1216"><img data-ob-photo src="images/1224-eve.jpg" alt="이브" style="object-position:83% 50%;transform-origin:50% 41%;transform:translate(0,8%) scale(1.25)"></div><h4 class="ob-cc-n">Eve Magnolia<small>이브 마그놀리아</small></h4><p class="ob-cc-m">MILGRAM SPECIAL RETRIEVER</p><p class="ob-cc-q">“글쎄요, 일단 살아있다면 된 거 아닌가?”</p></article>
+        </div>
+      </section>
+
+      <section class="ob-sec" data-ob-sec="veil">
+        <div class="ob-cc-ph ob-pair-ph" data-fig="FIG. 04 — DENVER × ODILE" style="aspect-ratio:1216/832"><img data-ob-photo src="images/veil-pair.jpg" alt="덴버 × 오딜"></div>
+        <div class="ob-q is-long"><p>언제부터냐고 물으면 글쎄, 정확히 몇 년 전인지 세어본 적도 없을 만큼 오래된 일이었다.</p><small>— DENVER</small></div>
+        <div class="ob-cc-g">
+          <article><div class="ob-cc-ph" data-fig="FIG. 04-A" style="aspect-ratio:832/1216"><img data-ob-photo src="images/veil-denver.jpg" alt="덴버"></div><h4 class="ob-cc-n">Denver Collins<small>덴버 콜린스</small></h4><p class="ob-cc-m">WESTBRIDGE WOLVES · 1st LINE LW · #27</p><p class="ob-cc-q">“벽에 사람 처박는 게 일인 남자랑 만나면서 뭘 기대했어.”</p></article>
+          <article><div class="ob-cc-ph" data-fig="FIG. 04-B" style="aspect-ratio:832/1216"><img data-ob-photo src="images/veil-odile.jpg" alt="오딜"></div><h4 class="ob-cc-n">Odile Lake<small>오딜 레이크</small></h4><p class="ob-cc-m">WESTBRIDGE DANCE · BALLET MAJOR · SENIOR</p><p class="ob-cc-q">“당연한 건 없어. 내가 당연해 보이게 만든 거지.”</p></article>
+        </div>
+      </section>
+
+      <section class="ob-sec" data-ob-sec="nicoi">
+        <div class="ob-cc-ph ob-pair-ph" data-fig="FIG. 05 — NICCOLÒ × EVE" style="aspect-ratio:1216/832"><img data-ob-photo src="images/nicoi-pair.jpg" alt="니콜로 × 이브"></div>
+        <div class="ob-q is-long"><p>Quindi per rispondere alla tua domanda… dalle sei di mattina, io sarò tuo. Che tu mi chiami Nico o Niccolò, non importa. Sarò semplicemente tuo.</p><p class="tr">그러니 네 질문에 대답하자면… 아침 여섯 시부터, 나는 네 거야. 니코라고 부르든, 니콜로라고 부르든 상관없어. 그냥 네 남자가 될 거야.</p><small>— NICO</small></div>
+        <div class="ob-cc-g">
+          <article><div class="ob-cc-ph" data-fig="FIG. 05-A" style="aspect-ratio:832/1216"><img data-ob-photo src="images/nicoi-niccolo.jpg" alt="니콜로"></div><h4 class="ob-cc-n">Niccolò Valentino<small>니콜로 발렌티노</small></h4><p class="ob-cc-m">OWNER OF ONDA SURF SHOP · BOSS OF THE VALENTINO FAMILY</p><p class="ob-cc-q">“사랑은 안 한다고 했지, 못한다고는 안 했다.”</p></article>
+          <article><div class="ob-cc-ph" data-fig="FIG. 05-B" style="aspect-ratio:832/1216"><img data-ob-photo src="images/nicoi-eve.jpg" alt="이브"></div><h4 class="ob-cc-n">Eve Magnolia<small>이브 마그놀리아</small></h4><p class="ob-cc-m">TOP MODEL · JANE DOE</p><p class="ob-cc-q">“너무 고민하지 마요. 고작 한 철의 여름일 뿐이잖아요.”</p></article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 오른쪽: 모형 5개 · ▼▼ 교체 ① -->
+  <nav class="ob-objs" aria-label="모형 5개">
+    <button class="ob-obj" type="button" data-ob="pf" data-h1="성향" data-h2="PROFILE" data-ko="MIRAGE · CHARACTER · DREAM" data-song="One More Turn" data-len="3:43" data-bgm="music/one-more-turn.mp3" data-seed="11"><span class="no">01</span><svg viewBox="0 0 100 100"></svg><span class="nm">Key</span></button>
+    <button class="ob-obj" type="button" data-ob="hub" data-h1="HUB" data-h2="SUBJECT" data-ko="PROMPT · LINKS · BANNER" data-song="One More Turn" data-len="3:43" data-bgm="music/one-more-turn.mp3" data-seed="23"><span class="no">02</span><svg viewBox="0 0 100 100"></svg><span class="nm">Heart</span></button>
+    <button class="ob-obj" type="button" data-ob="n1224" data-h1="1224" data-h2="GHOST &amp; EMBER" data-ko="0 × EVE · AFTERMESS" data-song="When the Flame Goes Out" data-len="4:13" data-bgm="music/when-the-flame-goes-out.mp3" data-seed="37"><span class="no">03</span><svg viewBox="0 0 100 100"></svg><span class="nm">Lighter</span></button>
+    <button class="ob-obj" type="button" data-ob="veil" data-h1="VEIL" data-h2="CHILDHOOD SWEETHEART" data-ko="DENVER × ODILE · WESTBRIDGE" data-song="Five More Minutes" data-len="3:05" data-bgm="music/five-more-minutes.mp3" data-seed="41"><span class="no">04</span><svg viewBox="0 0 100 100"></svg><span class="nm">Hockey stick</span></button>
+    <button class="ob-obj" type="button" data-ob="nicoi" data-h1="NICOI" data-h2="MAREA" data-ko="NICCOLÒ × EVE · SICILY" data-song="파도" data-len="5:24" data-bgm="music/pado.mp3" data-seed="53"><span class="no">05</span><svg viewBox="0 0 100 100"></svg><span class="nm">Surfboard</span></button>
+  </nav>
+  <audio data-ob-audio preload="auto"></audio>
+
+<script>
+(function () {
+  var root = document.getElementById('ob-root');
+  if (!root || root.getAttribute('data-ob-ready')) return;
+  root.setAttribute('data-ob-ready', '1');
+  var NS = 'http://www.w3.org/2000/svg';
+  function each(sel, fn) { Array.prototype.forEach.call(root.querySelectorAll(sel), fn); }
+  function $(sel) { return root.querySelector(sel); }
+  var objs = Array.prototype.slice.call(root.querySelectorAll('[data-ob]'));
+  var stage = $('[data-ob-stage]'), paper = $('[data-ob-paper]'), slot = $('[data-ob-slot]'), bodyEl = $('.ob-body'), hEl = $('.ob-h'), mech = $('[data-ob-mech]');
+  var still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var cur = null, busy = false, soundOff = false, phi = 0, feed = 0;
+  function two(n) { return (n < 10 ? '0' : '') + n; }
+  function four(n) { n = Math.floor(n); return ('000' + n).slice(-4); }
+  function fmt(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + two(s % 60); }
+  function secs(t) { var p = String(t || '0:00').split(':'); return (+p[0] || 0) * 60 + (+p[1] || 0); }
+
+  each('[data-ob-photo]', function (img) {
+    var box = img.parentNode, src = (img.getAttribute('src') || '').trim();
+    if (!src || /_IMAGE_URL$/.test(src)) { box.classList.add('is-empty'); img.removeAttribute('src'); return; }
+    img.onerror = function () { box.classList.add('is-empty'); };
+  });
+  each('[data-ob-link]', function (a) {
+    var href = (a.getAttribute('href') || '').trim(), u = a.querySelector('[data-ob-url]');
+    if (!href || href === '#') { a.classList.add('is-pending'); if (u) u.textContent = 'LINK PENDING'; }
+    else if (u) u.textContent = href.replace(/^https?:\/\//, '');
+  });
+
+  /* ── 오르골 도면 (등각 투영) ── */
+  var S = 6, OX = 268, OY = 200;
+  function P(x, y, z) { return [OX + (x - y) * .866 * S, OY + (x + y) * .5 * S - z * S]; }
+  function pts(a) { return a.map(function (p) { var q = P(p[0], p[1], p[2]); return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' '); }
+  function el(g, tag, at) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); g.appendChild(e); return e; }
+  function poly(g, a, cls, close) { return el(g, close ? 'polygon' : 'polyline', { points: pts(a), 'class': cls }); }
+  function box(g, x0, x1, y0, y1, z0, z1, cls) {
+    cls = cls || 'fl';
+    poly(g, [[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]], cls, 1);
+    poly(g, [[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]], cls, 1);
+    poly(g, [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], cls, 1);
+  }
+  function circXY(cx, cy, z, r, n) { var a = []; for (var i = 0; i <= n; i++) { var t = i / n * 6.2832; a.push([cx + r * Math.cos(t), cy + r * Math.sin(t), z]); } return a; }
+  function circXZ(cx, y, cz, r, n, t0, t1) { var a = []; t0 = t0 || 0; t1 = t1 == null ? 6.2832 : t1; for (var i = 0; i <= n; i++) { var t = t0 + (t1 - t0) * i / n; a.push([cx + r * Math.cos(t), y, cz + r * Math.sin(t)]); } return a; }
+  /* 축(y 방향)을 따라 놓인 원기둥 — 바깥선만 */
+  function rod(g, cx, cz, r, y0, y1, cls) {
+    var dir = [-.866, .5], lo = 1e9, hi = -1e9, a0 = 0, a1 = 0;
+    for (var i = 0; i < 64; i++) { var t = i / 64 * 6.2832, q = P(cx + r * Math.cos(t), 0, cz + r * Math.sin(t)), d = q[0] * dir[1] - q[1] * dir[0]; if (d < lo) { lo = d; a0 = t; } if (d > hi) { hi = d; a1 = t; } }
+    if (a1 < a0) a1 += 6.2832;
+    var b = circXZ(cx, y0, cz, r, 24, a1, a0 + 6.2832).concat(circXZ(cx, y1, cz, r, 24, a0 + 6.2832, a1));
+    poly(g, b, cls || 'fl', 1);
+    poly(g, circXZ(cx, y1, cz, r, 40), cls || 'fl', 1);
+  }
+  var gS = $('[data-ob-static]'), gD = $('[data-ob-dyn]'), gL = $('[data-ob-labels]');
+  var CY = { x: 44, z: 15, r: 7.5, y0: 8, y1: 33 };
+  (function drawStatic() {
+    /* 바닥 판 */
+    box(gS, 0, 62, 0, 42, 0, 4);
+    [[4, 4], [58, 4], [4, 38], [58, 38], [30, 39]].forEach(function (h) { poly(gS, circXY(h[0], h[1], 4, 1.6, 20), 'k', 0); });
+    /* 빗 (comb) */
+    box(gS, 3, 13, 5, 37, 4, 8);
+    for (var i = 0; i < 18; i++) { var y = 6 + i * 1.7, L = 38 - i * .15; poly(gS, [[13, y, 7.6], [L, y, 7.6], [L, y + 1, 7.6], [13, y + 1, 7.6]], 'fl', 1); }
+    [[8, 12], [8, 30]].forEach(function (s) { poly(gS, circXY(s[0], s[1], 8, 2.4, 24), 'fl', 1); poly(gS, [[s[0] - 1.6, s[1], 8], [s[0] + 1.6, s[1], 8]], 'k'); poly(gS, [[s[0], s[1] - 1.6, 8], [s[0], s[1] + 1.6, 8]], 'k'); });
+    /* 뒤 받침대 + 원통 뒤쪽 (숨은 선) */
+    box(gS, 41, 47, 3, 6, 4, 23);
+    poly(gS, circXZ(CY.x, CY.y0, CY.z, CY.r, 40), 'hid');
+  })();
+  /* 원통 · 태엽 · 손잡이 — 손잡이 각도(phi)에 따라 다시 그림 */
+  var pins = []; (function () { var r = 7; for (var i = 0; i < 52; i++) { r = (r * 9301 + 49297) % 233280; var t = r / 233280 * 6.2832; r = (r * 9301 + 49297) % 233280; pins.push([t, CY.y0 + 1.5 + (r / 233280) * (CY.y1 - CY.y0 - 3)]); } })();
+  function drawDyn() {
+    while (gD.firstChild) gD.removeChild(gD.firstChild);
+    var rot = phi * .5;
+    /* 원통 + 핀 */
+    rod(gD, CY.x, CY.z, CY.r, CY.y0, CY.y1);
+    pins.forEach(function (p) { var t = p[0] + rot; if (Math.cos(t) + Math.sin(t) < .3) return; var q = P(CY.x + CY.r * Math.cos(t), p[1], CY.z + CY.r * Math.sin(t)); el(gD, 'circle', { cx: q[0].toFixed(1), cy: q[1].toFixed(1), r: 1.6, 'class': 'pin' }); });
+    /* 톱니 (원통 앞 끝) */
+    var gear = []; for (var j = 0; j <= 72; j++) { var tt = j / 72 * 6.2832 + rot, rr = (j % 2 ? 8.2 : 9.2); gear.push([CY.x + rr * Math.cos(tt), CY.y1 + .6, CY.z + rr * Math.sin(tt)]); }
+    poly(gD, gear, 'fl', 1);
+    poly(gD, circXZ(CY.x, CY.y1 + .6, CY.z, 2.4, 20), 'k');
+    /* 앞 받침대 */
+    box(gD, 41, 47, 34, 37, 4, 23);
+    poly(gD, circXZ(CY.x, 37, CY.z, 1.4, 16), 'k');
+    /* 축 + 태엽 (돌아가는 동안 계속 감김) */
+    rod(gD, CY.x, CY.z, .9, 37, 52);
+    var sp = []; for (var k = 0; k <= 260; k++) { var u = k / 260, a = u * 6.2832 * 9 + phi * 3; sp.push([CY.x + 2.8 * Math.cos(a), 38.5 + u * 9.5, CY.z + 2.8 * Math.sin(a)]); }
+    poly(gD, sp, 'k');
+    rod(gD, CY.x, CY.z, 3.4, 48.5, 49.6);
+    /* 손잡이 */
+    var L = 11, ex = CY.x + L * Math.cos(phi), ez = CY.z + L * Math.sin(phi), px = -Math.sin(phi) * 1.6, pz = Math.cos(phi) * 1.6;
+    poly(gD, [[CY.x + px, 52, CY.z + pz], [ex + px, 52, ez + pz], [ex + px, 53.4, ez + pz], [CY.x + px, 53.4, CY.z + pz]], 'fl', 1);
+    poly(gD, [[CY.x - px, 53.4, CY.z - pz], [ex - px, 53.4, ez - pz], [ex + px, 53.4, ez + pz], [CY.x + px, 53.4, CY.z + pz]], 'fl', 1);
+    poly(gD, circXZ(CY.x, 53.4, CY.z, 1.6, 16), 'fl', 1);
+    rod(gD, ex, ez, 1.7, 53.4, 61);
+    poly(gD, circXZ(ex, 61, ez, .6, 10), 'k');
+    return [ex, ez];
+  }
+  drawDyn();
+  /* ── 열쇠 구멍 · 열쇠 · 키링 ── */
+  var DIAL = { x: 540, y: 60 };
+  var cardEl = $('.ob-card'), leftEl = $('.ob-left'), headEl = $('.ob-head');
+  function placeCard() { var pc = !(window.matchMedia && matchMedia('(max-width: 860px)').matches), to = pc ? leftEl : headEl; if (cardEl.parentNode !== to) to.appendChild(cardEl); }
+  placeCard();
+  var keyRot = $('[data-ob-keyrot]'), keyBox = $('[data-ob-keybox]'), charm = $('[data-ob-charm]'), charmSvg = charm.querySelector('svg');
+  var kr = { a: 0, push: 0, amp: 0, K: 100 }, tws = [];
+  slot.style.left = (DIAL.x / 640 * 100) + '%'; slot.style.top = (DIAL.y / 520 * 100) + '%';
+  (function () { var b = P(47, 4.5, 15), dx = DIAL.x - b[0], dy = DIAL.y - b[1], L = Math.sqrt(dx * dx + dy * dy), R = 70;
+    el(gL, 'circle', { cx: b[0].toFixed(1), cy: b[1].toFixed(1), r: 9, 'class': 'hid' });
+    el(gL, 'line', { x1: (b[0] + dx / L * 9).toFixed(1), y1: (b[1] + dy / L * 9).toFixed(1), x2: (DIAL.x - dx / L * R).toFixed(1), y2: (DIAL.y - dy / L * R).toFixed(1), 'class': 'hid' }); })();
+  function layoutKey() {
+    var s = mech.clientWidth / 640, K = 180 * s, cx = DIAL.x * s, cy = DIAL.y * s; kr.K = K;
+    keyRot.style.transformOrigin = cx + 'px ' + cy + 'px';
+    keyBox.style.left = (cx - .94 * K) + 'px'; keyBox.style.top = (cy - .18 * K) + 'px'; keyBox.style.width = keyBox.style.height = K + 'px';
+    charm.style.left = (cx - .5 * K) + 'px'; charm.style.top = cy + 'px';
+    charmSvg.style.left = (-.29 * K) + 'px'; charmSvg.style.width = (.58 * K) + 'px'; charmSvg.style.height = (.58 * K * 1.276) + 'px';
+  }
+  layoutKey();
+  /* 부품 번호 라벨 */
+  (function labels() {
+    [[[20, 20, 7.6], [24, 136], '03  COMB · 18'], [[51.5, 22, 15], [486, 470], '05  CYLINDER'], [[50, 40, 2], [486, 506], '01  BASE PLATE'],
+     [[44, 44, 17.8], [24, 472], '07  SPRING'], [[44, 56, 15], [24, 508], '09  CRANK'], [null, [250, 24], '11  KEY SLOT']].forEach(function (L) {
+      var g = L[0] ? gL : el(gL, 'g', { 'class': 'ks' }), t = el(g, 'text', { x: L[1][0], y: L[1][1] }); t.textContent = L[2];
+      var w = 0; try { w = t.getComputedTextLength(); } catch (e) {} if (!w) w = L[2].length * 9;
+      var a = L[0] ? P(L[0][0], L[0][1], L[0][2]) : [DIAL.x - 50, DIAL.y - 50], y = L[1][1] - 4, left = L[1][0] < 300;
+      var x1 = left ? L[1][0] + w + 8 : L[1][0] - 8, x2 = left ? x1 + 22 : x1 - 22;
+      el(g, 'polyline', { points: x1 + ',' + y + ' ' + x2 + ',' + y + ' ' + a[0].toFixed(1) + ',' + a[1].toFixed(1), 'class': 'ld' });
+      el(g, 'circle', { cx: a[0].toFixed(1), cy: a[1].toFixed(1), r: 2.6, 'class': 'dot' });
+    });
+  })();
+  function charmMarkup(k) { return k === 'pf' ? '' : '<g class="ob-ic"><circle cx="50" cy="13.8" r="13.8"/></g><use href="#ob-c-' + k + '" x="0" y="27.6" width="100" height="100"/>'; }
+  function keyMarkup(k, withCharm) { return '<use href="#ob-key"/>' + (withCharm && k !== 'pf' ? '<svg x="15" y="18" width="58" height="74" viewBox="0 0 100 127.6">' + charmMarkup(k) + '</svg>' : ''); }
+  function eo(t) { return 1 - Math.pow(1 - t, 3); }
+  function eb(t) { var c = 1.9; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }
+  function tween(p, to, d, e) { return new Promise(function (res) { if (still) { kr[p] = to; res(); return; } tws.push({ p: p, f: kr[p], t: to, s: performance.now(), d: d, e: e || eo, r: res }); }); }
+  function keyTick(now, dt) {
+    for (var i = tws.length - 1; i >= 0; i--) { var w = tws[i], k = Math.min(1, (now - w.s) / w.d); kr[w.p] = w.f + (w.t - w.f) * w.e(k); if (k >= 1) { tws.splice(i, 1); w.r(); } }
+    kr.amp += ((root.classList.contains('is-playing') ? 4 : 0) - kr.amp) * Math.min(1, dt * .9);
+    var sw = still ? 0 : kr.amp * Math.sin(now / 1000 * 2.8);
+    keyRot.style.transform = 'translateX(' + (kr.push * kr.K / 100).toFixed(2) + 'px)';
+    keyBox.style.transform = 'perspective(' + (kr.K * 4).toFixed(0) + 'px) rotateX(' + kr.a.toFixed(2) + 'deg)';
+    charm.style.transform = 'rotate(' + sw.toFixed(2) + 'deg)';
+  }
+  each('[data-ob]', function (b) { var k = b.getAttribute('data-ob'), v = b.querySelector('svg'); v.innerHTML = k === 'pf' ? '<g transform="translate(-14 32)">' + keyMarkup(k) + '</g>' : '<use href="#ob-c-' + k + '" x="8" y="8" width="84" height="84"/>'; });
+  function fitH() {
+    hEl.style.fontSize = '';
+    var base = parseFloat(getComputedStyle(hEl).fontSize), w = hEl.clientWidth, need = hEl.scrollWidth;
+    if (need > w) hEl.style.fontSize = Math.floor(base * w / need) + 'px';
+  }
+  fitH();
+
+  /* ── 펀치카드 ── */
+  function cardBg(seed) {
+    var h = paper.clientHeight || 110, rows = 15, gap = h / (rows + 1), beat = 15, cols = 64, W = cols * beat, c = getComputedStyle(root).getPropertyValue('--c').trim() || '#2f6df6';
+    var r = seed * 7919 % 233280; function rnd() { r = (r * 9301 + 49297) % 233280; return r / 233280; }
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + h + '">';
+    for (var i = 1; i <= rows; i++) s += '<line x1="0" x2="' + W + '" y1="' + (i * gap).toFixed(1) + '" y2="' + (i * gap).toFixed(1) + '" stroke="' + c + '" stroke-opacity="' + (i % 2 ? .22 : .1) + '"/>';
+    for (var j = 0; j < cols; j++) s += '<line y1="0" y2="' + h + '" x1="' + (j * beat + .5) + '" x2="' + (j * beat + .5) + '" stroke="' + c + '" stroke-opacity="' + (j % 4 ? .1 : .3) + '"/>';
+    var row = 7;
+    for (j = 0; j < cols; j++) {
+      if (rnd() < .18) continue;
+      row = Math.max(1, Math.min(rows - 2, row + Math.round((rnd() - .5) * 5 + (7 - row) * .2)));
+      s += '<circle cx="' + (j * beat + .5) + '" cy="' + ((rows - row) * gap).toFixed(1) + '" r="' + Math.min(gap * .34, 3.2).toFixed(1) + '" fill="' + c + '"/>';
+      if (rnd() < .3) s += '<circle cx="' + (j * beat + .5) + '" cy="' + ((rows - Math.max(0, row - 4)) * gap).toFixed(1) + '" r="' + Math.min(gap * .34, 3.2).toFixed(1) + '" fill="' + c + '"/>';
+      if (j % 8 === 4) s += '<text x="' + (j * beat + 3) + '" y="' + (h - 4) + '" font-family="monospace" font-size="9" fill="' + c + '" fill-opacity=".6">' + (j / 8 * 2 + 9) + '</text>';
+    }
+    s += '</svg>';
+    paper.style.backgroundImage = 'url("data:image/svg+xml,' + encodeURIComponent(s) + '")';
+    paper.style.backgroundSize = W + 'px ' + h + 'px';
+  }
+
+  /* ── 소리 · 시간 · 손잡이 돌리기 ── */
+  var au = $('[data-ob-audio]'), sBtn = $('[data-ob-bgm]'), sTxt = $('[data-ob-bgmt]');
+  var fake = { t: 0, len: 0, on: false, last: 0 };
+  function okUrl(u) { u = (u || '').trim(); return (!u || /_URL$/.test(u)) ? '' : u; }
+  function soundState(on) { sBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); sTxt.textContent = soundOff ? 'MUTED' : 'SOUND'; }
+  function playSong(btn) {
+    var u = okUrl(btn.getAttribute('data-bgm'));
+    fake.t = 0; fake.len = secs(btn.getAttribute('data-len')); fake.on = true; fake.last = Date.now();
+    try { au.pause(); } catch (e) {}
+    if (u) {
+      au.src = u; au.loop = true; au.volume = .5;
+      au.onloadedmetadata = function () { if (cur !== btn || !au.duration || !isFinite(au.duration)) return; var L = fmt(au.duration), sl = $('[data-ob-sl]'); btn.setAttribute('data-len', L); if (sl) sl.textContent = L; };
+      if (!soundOff) { var p; try { p = au.play(); } catch (e) {} if (p && p.then) p.then(function () { soundState(true); }, function () { soundState(false); }); else soundState(true); }
+    } else { au.removeAttribute('src'); soundState(!soundOff); }
+  }
+  function stopSong() { fake.on = false; try { au.pause(); } catch (e) {} soundState(false); }
+  sBtn.addEventListener('click', function () {
+    soundOff = !soundOff;
+    if (soundOff) { try { au.pause(); } catch (e) {} soundState(false); }
+    else if (cur && au.getAttribute('src')) { au.play().then(function () { soundState(true); }, function () {}); }
+    else soundState(!!cur);
+  });
+  var last = 0, tAcc = 0;
+  function frame(now) {
+    var dt = last ? Math.min(.1, (now - last) / 1000) : 0; last = now;
+    keyTick(now, dt);
+    if (root.classList.contains('is-playing') && !still) {
+      phi -= dt * 2.6; feed += dt * 34;
+      drawDyn();
+      paper.style.backgroundPosition = (-feed).toFixed(1) + 'px 0';
+    }
+    tAcc += dt;
+    if (tAcc > .25) {
+      tAcc = 0;
+      var c = 0, l = 0;
+      if (au.getAttribute('src') && !isNaN(au.duration) && au.duration) { c = au.currentTime; l = au.duration; }
+      else if (fake.on) { var n = Date.now(); fake.t += (n - fake.last) / 1000; fake.last = n; if (fake.len) fake.t %= fake.len; c = fake.t; l = fake.len; }
+      $('[data-ob-cur]').textContent = fmt(c); $('[data-ob-len]').textContent = fmt(l);
+      $('[data-ob-bar]').style.width = (l ? c / l * 100 : 0) + '%';
+      $('[data-ob-feed]').textContent = four(feed / 4) + ' MM';
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* ── 모형 꽂기 ── */
+  function rel(e) { var r = e.getBoundingClientRect(), o = root.getBoundingClientRect(); return { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height }; }
+  function fly(btn) {
+    var from = rel(btn.querySelector('svg')), to = rel(keyBox), d = document.createElement('div'), k = btn.getAttribute('data-ob');
+    d.className = 'ob-fly'; d.innerHTML = '<svg viewBox="0 0 100 100">' + keyMarkup(k, true) + '</svg>';
+    d.style.left = to.x + 'px'; d.style.top = to.y + 'px'; d.style.width = to.w + 'px'; d.style.height = to.h + 'px';
+    root.appendChild(d);
+    var sx = from.w / to.w, dx = from.x + from.w / 2 - (to.x + to.w / 2), dy = from.y + from.h / 2 - (to.y + to.h / 2);
+    var a = d.animate([
+      { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ')' },
+      { transform: 'translate(' + dx * .4 + 'px,' + (dy * .4 - 70) + 'px) scale(' + (sx + 1) / 2 + ') rotate(-10deg)', offset: .6 },
+      { transform: 'translate(-14px,0) scale(1) rotate(0deg)', offset: .88 },
+      { transform: 'translate(-6px,0) scale(1)' }
+    ], { duration: still ? 1 : 900, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards' });
+    return new Promise(function (res) { a.onfinish = function () { res(d); }; });
+  }
+  function fill(btn) {
+    var i = objs.indexOf(btn), key = btn.getAttribute('data-ob');
+    $('[data-ob-h1]').textContent = btn.getAttribute('data-h1');
+    $('[data-ob-h2]').textContent = btn.getAttribute('data-h2');
+    fitH();
+    $('[data-ob-sub]').innerHTML = '<b>KEY ' + two(i + 1) + '</b><span>' + btn.getAttribute('data-ko') + '</span><span>♪ ' + (btn.getAttribute('data-song') || '') + ' — <i data-ob-sl style="font-style:normal">' + (btn.getAttribute('data-len') || '') + '</i></span>';
+    $('[data-ob-figl]').textContent = 'FIG. ' + two(i + 1) + ' — PUNCH CARD · ' + btn.getAttribute('data-h1');
+    $('[data-ob-songt]').textContent = btn.getAttribute('data-song') || btn.getAttribute('data-h1');
+    each('.ob-sec', function (s) { s.classList.toggle('is-on', s.getAttribute('data-ob-sec') === key); });
+    closeSub(); stage.scrollTop = 0; bodyEl.scrollTop = 0;
+    root.classList.remove('is-in'); void root.offsetWidth; root.classList.add('is-in');
+  }
+  function toTop(e) { if (e.scrollTo) e.scrollTo({ top: 0, behavior: 'smooth' }); else e.scrollTop = 0; }
+  /* 꽂기 → 달칵 → 돌리기 → 재생 */
+  function insert(btn) {
+    var k = btn.getAttribute('data-ob');
+    root.setAttribute('data-theme', k);
+    btn.classList.add('is-out'); fill(btn);
+    kr.a = 0; kr.push = -6; layoutKey();
+    return fly(btn).then(function (d) {
+      keyBox.innerHTML = '<svg viewBox="0 0 100 100">' + keyMarkup(k) + '</svg>';
+      charmSvg.innerHTML = charmMarkup(k);
+      keyRot.classList.add('has-key'); d.remove();
+      return tween('push', 2, 200);
+    }).then(function () {
+      slot.classList.remove('is-click'); void slot.offsetWidth; slot.classList.add('is-click');
+      return tween('a', 180, 620, eb);
+    }).then(function () {
+      kr.amp = 16;
+      cardBg(+btn.getAttribute('data-seed') || 1); feed = 0; paper.style.backgroundPosition = '0 0';
+      root.classList.add('is-playing', 'is-open');
+      cur = btn; playSong(btn);
+    });
+  }
+  function eject() {
+    var old = cur; cur = null;
+    root.classList.remove('is-playing', 'is-open'); stopSong();
+    return tween('a', 0, 320).then(function () {
+      keyRot.classList.remove('has-key');
+      return tween('push', -14, 220);
+    }).then(function () { keyBox.innerHTML = ''; charmSvg.innerHTML = ''; old.classList.remove('is-out'); });
+  }
+  function play(btn) {
+    if (busy || !btn) return;
+    if (cur === btn) { toTop(stage); toTop(bodyEl); return; }
+    busy = true;
+    (cur ? eject() : Promise.resolve()).then(function () { return insert(btn); }).then(function () { busy = false; }, function () { busy = false; });
+  }
+
+  function step(d) { var i = cur ? objs.indexOf(cur) : -1; play(objs[(i + d + objs.length) % objs.length]); }
+  function openSub(k) { each('.ob-sub2', function (s) { s.classList.toggle('is-on', s.getAttribute('data-ob-sub2') === k); }); var t = $('.ob-tiles'); if (t) t.style.display = 'none'; }
+  function closeSub() { each('.ob-sub2.is-on', function (s) { s.classList.remove('is-on'); }); var t = $('.ob-tiles'); if (t) t.style.display = ''; }
+  root.addEventListener('click', function (ev) {
+    var t = ev.target;
+    var o = t.closest('[data-ob]'); if (o) { play(o); return; }
+    var g = t.closest('[data-ob-go]'); if (g) { play(root.querySelector('[data-ob="' + g.getAttribute('data-ob-go') + '"]')); return; }
+    var st = t.closest('[data-ob-step]'); if (st) { step(+st.getAttribute('data-ob-step')); return; }
+    var so = t.closest('[data-ob-subopen]'); if (so) { openSub(so.getAttribute('data-ob-subopen')); return; }
+    if (t.closest('[data-ob-subclose]')) { closeSub(); return; }
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.target && /INPUT|TEXTAREA/.test(ev.target.tagName)) return;
+    if (ev.key === 'Escape') closeSub();
+    else if ((ev.key === 'ArrowDown' || ev.key === 'ArrowUp') && (root.contains(document.activeElement) || document.activeElement === document.body) && !stage.contains(document.activeElement)) { }
+    else if (ev.key === 'ArrowRight' && (root.contains(document.activeElement) || document.activeElement === document.body)) step(1);
+    else if (ev.key === 'ArrowLeft' && (root.contains(document.activeElement) || document.activeElement === document.body)) step(-1);
+  });
+  var rzT = 0; window.addEventListener('resize', function () { clearTimeout(rzT); rzT = setTimeout(function () { placeCard(); layoutKey(); fitH(); if (cur) cardBg(+cur.getAttribute('data-seed') || 1); }, 200); });
+
+  /* ── 잠긴 기록 (러브인포 부분 잠금 · data-lk · PBKDF2 SHA-256 310000회 · AES-GCM) ── */
+  var lkUb = function (x) { return Uint8Array.from(atob(String(x).replace(/-/g, '+').replace(/_/g, '/')), function (c) { return c.charCodeAt(0); }); };
+  function lkUnlock(enc, pw) {
+    var p = String(enc).trim().split('.');
+    if (p[0] !== 'v1' || !window.crypto || !crypto.subtle) return Promise.reject(new Error('form'));
+    return crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']).then(function (b) {
+      return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: lkUb(p[1]), iterations: 310000, hash: 'SHA-256' }, b, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    }).then(function (k) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: lkUb(p[2]) }, k, lkUb(p[3])); })
+      .then(function (buf) { return new TextDecoder().decode(buf); });
+  }
+  function lkOpen(b, html) { b.innerHTML = html; b.removeAttribute('data-lk'); b.classList.remove('lk-box'); }
+  each('[data-lk]', function (b) {
+    b.classList.add('lk-box');
+    var empty = !b.getAttribute('data-lk') || b.getAttribute('data-lk') === '여기에_붙여넣기';
+    var msg = document.createElement('div');
+    msg.textContent = empty ? '아직 잠긴 파일이 등록되지 않았습니다.' : (b.getAttribute('data-lk-msg') || '비밀번호가 있어요');
+    b.textContent = ''; b.appendChild(msg);
+    if (empty) return;
+    var f = document.createElement('form'); f.setAttribute('data-lk-form', '');
+    f.innerHTML = '<input type="password" placeholder="PASSWORD" autocomplete="off" aria-label="비밀번호"><button type="submit">OPEN</button>';
+    var e = document.createElement('p'); e.className = 'e'; e.setAttribute('role', 'status');
+    b.appendChild(f); b.appendChild(e);
+  });
+  root.addEventListener('click', function (ev) {
+    var c = ev.target.closest && ev.target.closest('[data-ob-copy]'); if (!c) return;
+    var t = c.closest('.ob-pm').querySelector('.ob-pm-t').textContent;
+    var ok = function () { c.textContent = 'COPIED'; c.classList.add('is-ok'); setTimeout(function () { c.textContent = 'COPY'; c.classList.remove('is-ok'); }, 1400); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function () {});
+  });
+  root.addEventListener('submit', function (ev) {
+    var f = ev.target.closest && ev.target.closest('[data-lk-form]'); if (!f) return;
+    ev.preventDefault();
+    var b = f.closest('[data-lk]'), inp = f.querySelector('input'), err = b.querySelector('.e'), pw = inp.value;
+    if (!pw) return;
+    err.textContent = '여는 중…';
+    lkUnlock(b.getAttribute('data-lk'), pw).then(function (html) {
+      lkOpen(b, html);
+      each('[data-lk]', function (o) { var enc = o.getAttribute('data-lk'); if (!enc || enc === '여기에_붙여넣기') return; lkUnlock(enc, pw).then(function (h) { lkOpen(o, h); }, function () {}); });
+    }, function () { err.textContent = '비밀번호가 달라요'; inp.value = ''; });
+  });
+})();
+</script>
+</div>
+
+</body>
+</html>
